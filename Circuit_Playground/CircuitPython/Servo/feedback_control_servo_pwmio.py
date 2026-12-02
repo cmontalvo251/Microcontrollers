@@ -37,10 +37,11 @@ while True:
         theta_f = 90
     if theta_f < -90:
         theta_f = -90
-    ###Convert to Servo Angle
-    servo_angle = theta_f + 90
-    ##Convert servo angle to duty cylc
-    pulse_ms = 0.0099*servo_angle + 0.9
+    ###Convert to Servo Angle using Proportional control
+    kp = 1.0
+    servo_angle = kp*theta_f + 90
+    ##Convert servo angle to duty cylce (you may need to change 0.9 and 0.01 depending on your servo)
+    pulse_ms = 0.01*servo_angle + 0.9
     ##Send pulse to servo
     servo.duty_cycle = servo_duty_cycle(pulse_ms)
     ##Print stuff
